@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria Romanesca</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #121212;
+            color: #f5f5f5;
+            line-height: 1.6;
+            padding-top: 70px; /* Espaço para o menu fixo */
+        }
+
+        /* Menu de Navegação Fixo */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(13, 13, 13, 0.95);
+            border-bottom: 3px solid #ff4757;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            color: #ff4757;
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff4757;
+        }
+
+        /* Botão do Menu Hambúrguer (Oculto no Desktop) */
+        .menu-hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            outline: none;
+            transition: color 0.3s;
+        }
+
+        .menu-hamburger:hover {
+            color: #ff4757;
+        }
+
+        /* Responsividade do Menu para Telas Menores */
+        @media (max-width: 768px) {
+            .menu-hamburger {
+                display: block; /* Exibe o botão no mobile */
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%; /* Começa escondido na lateral direita */
+                width: 250px;
+                height: calc(100vh - 70px);
+                background-color: rgba(13, 13, 13, 0.98);
+                border-left: 3px solid #ff4757;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                gap: 30px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+            }
+
+            .nav-links.active {
+                right: 0; /* Desliza para dentro da tela quando ativo */
+            }
+        }
+
+        /* Banner Principal */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            border-bottom: 5px solid #ff4757;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ff4757;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+            color: #ff4757;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #ff4757;
+            margin: 10px auto 0;
+        }
+
+        /* Seção Quem Somos */
+        .quem-somos-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background-color: #1e1e1e;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #2e2e2e;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .quem-somos-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .quem-somos-img {
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid #ff4757;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .quem-somos-texto h3 {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .quem-somos-texto p {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        /* Cardápio Grid */
+        .cardapio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            border: 1px solid #2e2e2e;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 15px;
+            height: 45px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-preco {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2ed573;
+            margin-bottom: 15px;
+        }
+
+        .btn-pedir-card {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+
+        .btn-pedir-card:hover {
+            background-color: #ff6b81;
+        }
+
+        /* Área de Pedidos */
+        .checkout-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background-color: #1e1e1e;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            border: 1px solid #2e2e2e;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ccc;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            background-color: #2a2a2a;
+            color: #fff;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #ff4757;
+        }
+
+        /* Formas de Pagamento */
+        .pagamento-opcoes {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .pagamento-item {
+            display: flex;
+            align-items: center;
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #444;
+            transition: all 0.3s;
+        }
+
+        .pagamento-item:hover {
+            border-color: #ff4757;
+        }
+
+        .pagamento-item input {
+            margin-right: 15px;
+            accent-color: #ff4757;
+            transform: scale(1.2);
+        }
+
+        .pagamento-item i {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: #ff4757;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 25px;
+        }
+
+        .btn-enviar:hover {
+            background-color: #ff6b81;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #0d0d0d;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 3px solid #ff4757;
+        }
+
+        .social-media {
+            margin-bottom: 25px;
+        }
+
+        .social-media a {
+            color: #fff;
+            font-size: 1.8rem;
+            margin: 0 15px;
+            transition: color 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+
+        .social-media a:hover {
+            color: #ff4757;
+            transform: scale(1.2);
+        }
+
+        footer p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           ESTILOS DO CHATBOT FLUTUANTE 
+           ========================================= */
+        #chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        #chat-button {
+            width: 60px;
+            height: 60px;
+            background-color: #2ed573;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: transform 0.3s;
+        }
+
+        #chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        #chat-container {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            border: 2px solid #ff4757;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.6);
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #chat-header {
+            background-color: #ff4757;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #chat-header span {
+            font-size: 1.1rem;
+        }
+
+        #chat-close {
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        #chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            white-space: pre-line;
+        }
+
+        .bot-msg {
+            background-color: #2d2d2d;
+            color: #fff;
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        .user-msg {
+            background-color: #ff4757;
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+
+        #chat-input-area {
+            display: flex;
+            border-top: 1px solid #333;
+            background-color: #151515;
+            padding: 10px;
+        }
+
+        #chat-input {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 8px;
+            outline: none;
+        }
+
+        #chat-send-btn {
+            background: none;
+            border: none;
+            color: #ff4757;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+
+        .chat-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .option-btn {
+            background-color: #ff4757;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            text-align: left;
+            transition: opacity 0.2s;
+        }
+
+        .option-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* =========================================
+           ESTILOS DO MODAL DE OPÇÕES DE PEDIDO
+           ========================================= */
+        #modal-pedido {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #1e1e1e;
+            border: 2px solid #ff4757;
+            border-radius: 12px;
+            max-width: 450px;
+            width: 100%;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: #ff4757;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #aaa;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #ff4757;
+        }
+
+        .modal-form-group {
+            margin-bottom: 20px;
+        }
+
+        .modal-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ccc;
+        }
+
+        .modal-btn-confirmar {
+            width: 100%;
+            padding: 12px;
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .modal-btn-confirmar:hover {
+            background-color: #26af5f;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu de Navegação Superior Fixo -->
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-pizza-slice"></i> Romanesca
+        </div>
+        <!-- Botão Hambúrguer -->
+        <button class="menu-hamburger" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars" id="hamburger-icon"></i>
+        </button>
+        <ul class="nav-links" id="nav-links-menu">
+            <li><a href="#" onclick="fecharMenu()">Início</a></li>
+            <li><a href="#quem-somos" onclick="fecharMenu()">Quem Somos</a></li>
+            <li><a href="#cardapio" onclick="fecharMenu()">Cardápio</a></li>
+            <li><a href="#doces-bebidas" onclick="fecharMenu()">Bebidas & Doces</a></li>
+            <li><a href="#pedido" onclick="fecharMenu()">Pedir</a></li>
+        </ul>
+    </nav>
+
+    <!-- Cabeçalho (Banner) -->
+    <header>
+        <h1>Pizzaria Romanesca</h1>
+        <p>A verdadeira tradição italiana no forno a lenha desde 1998</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Seção "Quem Somos" -->
+        <section id="quem-somos">
+            <h2>Quem Somos</h2>
+            <div class="quem-somos-section">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" alt="Forno a lenha" class="quem-somos-img">
+                <div class="quem-somos-texto">
+                    <h3>Nossa História</h3>
+                    <p>Fundada em 1998 no coração do bairro Itália Paulista, a Pizzaria Romanesca nasceu com o objetivo de resgatar as receitas clássicas das famílias italianas.</p>
+                    <p>Utilizamos apenas ingredientes selecionados, farinha importada de alta qualidade e um molho de tomate 100% artesanal, tudo assado em nosso tradicional forno a lenha.</p>
+                    <p>Mais do que pizza, entregamos uma verdadeira experiência gastronômica cheia de amor, sabor e tradição para a sua mesa!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção do Cardápio de Pizzas Salgadas -->
+        <section id="cardapio">
+            <h2>Pizzas Salgadas</h2>
+            <div class="cardapio-grid">
+                
+                <!-- Pizza 1 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=400&q=80" alt="Pizza Margherita" class="card-img">
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">Margherita</h3>
+                            <p class="card-desc">Molho de tomate artesanal, muçarela de búfala, manjericão fresco e azeite.</p>
+                        </div>
+                        <div>
+                            <p class="card-preco">R$ 48,90</p>
+                            <button class="btn-pedir-card" onclick="abrirModalPedido('Margherita')">Pedir Agora 🍕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 2 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=400&q=80" alt="Pizza Calabresa" class="card-img">
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">Calabresa</h3>
+                            <p class="card-desc">Molho de tomate, muçarela, calabresa fatiada, cebola e azeitonas pretas.</p>
+                        </div>
+                        <div>
+                            <p class="card-preco">R$ 45,90</p>
+                            <button class="btn-pedir-card" onclick="abrirModalPedido('Calabresa')">Pedir Agora 🍕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 3 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80" alt="Pizza Quatro Queijos" class="card-img">
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">Quatro Queijos</h3>
+                            <p class="card-desc">Muçarela, catupiry original, provolone, gorgonzola e orégano.</p>
+                        </div>
+                        <div>
+                            <p class="card-preco">R$ 52,90</p>
+                            <button class="btn-pedir-card" onclick="abrirModalPedido('Quatro Queijos')">Pedir Agora 🍕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 4 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=400&q=80" alt="Pizza Portuguesa" class="card-img">
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">Portuguesa</h3>
+                            <p class="card-desc">Presunto, muçarela, ovos, cebola, ervilha e azeitonas.</p>
+                        </div>
+                        <div>
+                            <p class="card-preco">R$ 49,90</p>
+                            <button class="btn-pedir-card" onclick="abrirModalPedido('Portuguesa')">Pedir Agora 🍕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 5 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=400&q=80" alt="Pizza Frango com Catupiry" class="card-img">
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">Frango c/ Catupiry</h3>
+                            <p class="card-desc">Peito de frango desfiado, muçarela e o legítimo Catupiry.</p>
+                        </div>
+                        <div>
+                            <p class="card-preco">R$ 47,90</p>
+                            <button class="btn-pedir-card" onclick="abrirModalPedido('Frango c/ Catupiry')">Pedir Agora 🍕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 6 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=400&q=80" alt="Pizza Pepperoni" class="card-img">
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">Pepperoni</h3>
+                            <p class="card-desc">Muçarela especial, fatias de pepperoni condimentado e orégano.</p>
+                        </div>
+                        <div>
+                            <p class="card-preco">R$ 54,90</p>
+                            <button class="btn-pedir-card" onclick="abrirModalPedido('Pepperoni')">Pedir Agora 🍕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 7 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=80" alt="Pizza Rúcula com Tomate Seco" class="card-img">
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">Rúcula c/ Tomate Seco</h3>
+                            <p class="card-desc">Muçarela de búfala, rúcula fresca e tomate seco artesanal da casa.</p>
+                        </div>
+                        <div>
+                            <p class="card-preco">R$ 53,90</p>
+                            <button class="btn-pedir-card" onclick="abrirModalPedido('Rúcula c/ Tomate Seco')">Pedir Agora 🍕</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção de Bebidas e Pizzas Doces -->
+        <section id="doces-bebidas">
+            <h2>Pizzas Doces & Bebidas</h2>
+            <div class="cardapio-grid">
+                
+                <!-- Pizza Doce 1 (Romeu e Julieta) -->
+                <div class="card">
+                    <img src="img/romeuejulieta.jpg" alt="Pizza Romeu e Julieta" class="card-img">
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">Romeu e Julieta</h3>
+                            <p class="card-desc">Uma doce tentação com muçarela especial e goiabada cremosa.</p>
+                        </div>
+                        <div>
+                            <p class="card-preco">R$ 44,90</p>
+                            <button class="btn-pedir-card" onclick="abrirModalPedido('Romeu e Julieta')">Pedir Agora 🍕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza Doce 2 (Chocolate com Morango) - FOTO CORRIGIDA AQUI -->
+                <div class="card">
+                    <img src="/img/chocolate.jpg" alt="Pizza de Chocolate" class="card-img">
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">Chocolate c/ Morango</h3>
+                            <p class="card-desc">Cobertura generosa de chocolate ao leite e morangos frescos picados.</p>
+                        </div>
+                        <div>
+                            <p class="card-preco">R$ 49,90</p>
+                            <button class="btn-pedir-card" onclick="abrirModalPedido('Chocolate c/ Morango')">Pedir Agora 🍕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 1 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80" alt="Refrigerantes" class="card-img">
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">Refrigerante Lata</h3>
+                            <p class="card-desc">Coca-Cola, Guaraná Antarctica ou Fanta Laranja (geladinhos).</p>
+                        </div>
+                        <div>
+                            <p class="card-preco">R$ 6,00</p>
+                            <a href="#pedido" class="btn-pedir-card" style="display: block; text-decoration: none;">Adicionar no Form 📝</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 2 -->
+                <div class="card">
+                    <img src="/img/guarana.jpg" class="card-img">
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">Guaraná </h3>
+                            <p class="card-desc">Garrafa de Guaraná Antarctica bem gelada para toda a família.</p>
+                        </div>
+                        <div>
+                            <p class="card-preco">R$ 6,00</p>
+                            <a href="#pedido" class="btn-pedir-card" style="display: block; text-decoration: none;">Adicionar no Form 📝</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Formulário de Pedidos -->
+        <section id="pedido">
+            <h2>Faça seu Pedido</h2>
+            <div class="checkout-section">
+                
+                <form id="form-pedido" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone / WhatsApp</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 99999-9999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endereco">Endereço de Entrega</label>
+                        <input type="text" id="endereco" name="endereco" placeholder="Rua, Número, Bairro" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pizza-escolhida">Selecione sua Pizza</label>
+                        <select id="pizza-escolhida" name="pizza" required>
+                            <option value="" disabled selected>Escolha uma opção...</option>
+                            <option value="margherita">Margherita - R$ 48,90</option>
+                            <option value="calabresa">Calabresa - R$ 45,90</option>
+                            <option value="quatro-queijos">Quatro Queijos - R$ 52,90</option>
+                            <option value="portuguesa">Portuguesa - R$ 49,90</option>
+                            <option value="frango-catupiry">Frango c/ Catupiry - R$ 47,90</option>
+                            <option value="pepperoni">Pepperoni - R$ 54,90</option>
+                            <option value="rucula">Rúcula c/ Tomate Seco - R$ 53,90</option>
+                            <option value="romeu-julieta">Romeu e Julieta - R$ 44,90</option>
+                            <option value="chocolate-morango">Chocolate c/ Morango - R$ 49,90</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="observacoes">Observações (Opcional)</label>
+                        <textarea id="observacoes" name="observacoes" rows="3" placeholder="Sem cebola, borda recheada, refrigerante de preferência, etc."></textarea>
+                    </div>
+                </form>
+
+                <div>
+                    <h3 style="margin-bottom: 20px; font-size: 1.5rem; color: #ff4757;">Modo de Pagamento</h3>
+                    <div class="pagamento-opcoes">
+                        
+                        <label class="pagamento-item">
+                            <input type="radio" name="pagamento" value="pix" checked required>
+                            <i class="fa-solid fa-pix"></i>
+                            <span>PIX (Ganhe 5% de Desconto)</span>
+                        </label>
+
+                        <label class="pagamento-item">
+                            <input type="radio" name="pagamento" value="cartao">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span>Cartão de Crédito / Débito (Na entrega)</span>
+                        </label>
+
+                        <label class="pagamento-item">
+                            <input type="radio" name="pagamento" value="dinheiro">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            <span>Dinheiro (Informe se precisará de troco)</span>
+                        </label>
+
+                    </div>
+                    
+                    <button type="submit" form="form-pedido" class="btn-enviar">Finalizar Pedido</button>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="social-media">
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://wa.me/5500000000000" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <p>&copy; 2026 Pizzaria Romanesca - Todos os direitos reservados.</p>
+        <p style="margin-top: 5px; font-size: 0.8rem; color: #555;">Rua das Pizzas, 123 - Bairro Itália Paulista</p>
+    </footer>
+
+    <!-- Modal de Configuração de Pizza -->
+    <div id="modal-pedido">
+        <div class="modal-content">
+            <span class="modal-close" onclick="fecharModalPedido()"><i class="fa-solid fa-xmark"></i></span>
+            <div class="modal-title" id="modal-pizza-nome">Configurar Pizza</div>
+            
+            <div class="modal-form-group">
+                <label>Tipo da Pizza:</label>
+                <div class="pagamento-opcoes">
+                    <label class="pagamento-item">
+                        <input type="radio" name="modal-tipo" value="Inteira" checked>
+                        <span>Pizza Inteira 🍕</span>
+                    </label>
+                    <label class="pagamento-item">
+                        <input type="radio" name="modal-tipo" value="Meio a Meio">
+                        <span>Meio a Meio 🌓</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="modal-form-group">
+                <label>Borda Recheada?</label>
+                <div class="pagamento-opcoes">
+                    <label class="pagamento-item">
+                        <input type="radio" name="modal-borda" value="Sem borda" checked>
+                        <span>Sem Borda (Tradicional) 🥖</span>
+                    </label>
+                    <label class="pagamento-item">
+                        <input type="radio" name="modal-borda" value="Catupiry">
+                        <span>Borda de Catupiry (+ R$ 8,00) 🧀</span>
+                    </label>
+                    <label class="pagamento-item">
+                        <input type="radio" name="modal-borda" value="Cheddar">
+                        <span>Borda de Cheddar (+ R$ 8,00) 🧀</span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="modal-btn-confirmar" onclick="confirmarPedidoModal()">Adicionar ao Pedido 🛒</button>
+        </div>
+    </div>
+
+    <!-- Chatbot Flutuante -->
+    <div id="chat-widget">
+        <div id="chat-button" onclick="toggleChat()">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+        <div id="chat-container">
+            <div id="chat-header">
+                <span>🍕 MassaBot</span>
+                <span id="chat-close" onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></span>
+            </div>
+            <div id="chat-messages"></div>
+            <div id="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Digite uma resposta..." onkeydown="checarEnter(event)">
+                <button id="chat-send-btn" onclick="enviarMensagemDigitada()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let chatAberto = false;
+        let etapaAtual = 'boas_vindas';
+        let pizzaSelecionadaModal = '';
+        const chatMessages = document.getElementById('chat-messages');
+
+        // Funções do Menu Hambúrguer Responsivo
+        function toggleMenu() {
+            const menu = document.getElementById('nav-links-menu');
+            const icon = document.getElementById('hamburger-icon');
+            menu.classList.toggle('active');
+
+            if (menu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        function fecharMenu() {
+            const menu = document.getElementById('nav-links-menu');
+            const icon = document.getElementById('hamburger-icon');
+            menu.classList.remove('active');
+            icon.classList.remove('fa-xmark');
+            icon.classList.add('fa-bars');
+        }
+
+        // Funções do Modal de Escolha
+        function abrirModalPedido(nomePizza) {
+            pizzaSelecionadaModal = nomePizza;
+            document.getElementById('modal-pizza-nome').innerText = `Configurar sua Pizza: ${nomePizza}`;
+            document.getElementById('modal-pedido').style.display = 'flex';
+        }
+
+        function fecharModalPedido() {
+            document.getElementById('modal-pedido').style.display = 'none';
+        }
+
+        function confirmarPedidoModal() {
+            const tipo = document.querySelector('input[name="modal-tipo"]:checked').value;
+            const borda = document.querySelector('input[name="modal-borda"]:checked').value;
+            
+            fecharModalPedido();
+            
+            const container = document.getElementById('chat-container');
+            chatAberto = true;
+            container.style.display = 'flex';
+            
+            chatMessages.innerHTML = '';
+            
+            adicionarMensagem(`Você escolheu a pizza ${pizzaSelecionadaModal}!`, 'user');
+            
+            setTimeout(() => {
+                adicionarMensagem(
+                    `Excelente! Recebi o seu pedido:\n- Pizza: ${pizzaSelecionadaModal}\n- Tipo: ${tipo}\n- Borda: ${borda}\n\nPara prosseguirmos, qual será o tamanho dessa delícia?`,
+                    'bot',
+                    [
+                        { label: "P (4 fatias - 1 sabor)", proximaEtapa: 'bebidas' },
+                        { label: "M (6 fatias - até 2 sabores)", proximaEtapa: 'bebidas' },
+                        { label: "G (8 fatias - até 2 sabores)", proximaEtapa: 'bebidas' },
+                        { label: "GG (12 fatias - até 3 sabores)", proximaEtapa: 'bebidas' }
+                    ]
+                );
+            }, 800);
+        }
+
+        // Funções do Chatbot
+        function toggleChat() {
+            const container = document.getElementById('chat-container');
+            chatAberto = !chatAberto;
+            if (chatAberto) {
+                container.style.display = 'flex';
+                if (chatMessages.children.length === 0) {
+                    carregarEtapa('boas_vindas');
+                }
+            } else {
+                container.style.display = 'none';
+            }
+        }
+
+        function adicionarMensagem(texto, remetente, opcoes = []) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('message', remetente === 'bot' ? 'bot-msg' : 'user-msg');
+            msgDiv.innerText = texto;
+
+            if (opcoes.length > 0) {
+                const optionsContainer = document.createElement('div');
+                optionsContainer.classList.add('chat-options');
+                opcoes.forEach(opcao => {
+                    const btn = document.createElement('button');
+                    btn.classList.add('option-btn');
+                    btn.innerText = opcao.label;
+                    btn.onclick = () => {
+                        optionsContainer.remove();
+                        adicionarMensagem(opcao.label, 'user');
+                        setTimeout(() => {
+                            carregarEtapa(opcao.proximaEtapa);
+                        }, 800);
+                    };
+                    optionsContainer.appendChild(btn);
+                });
+                msgDiv.appendChild(optionsContainer);
+            }
+
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function carregarEtapa(etapa) {
+            etapaAtual = etapa;
+            const inputField = document.getElementById('chat-input');
+            inputField.disabled = true;
+
+            switch(etapa) {
+                case 'boas_vindas':
+                    adicionarMensagem(
+                        "Olá! 🍕 Bem-vindo à Pizzaria Bella Massa! Eu sou o MassaBot, seu assistente virtual.\nComo posso te ajudar hoje?",
+                        'bot',
+                        [
+                            { label: "1. Ver o Cardápio / Fazer Pedido 📝", proximaEtapa: 'escolha_tamanho' },
+                            { label: "2. Saber o Status do meu Pedido 🛵", proximaEtapa: 'status_pedido' },
+                            { label: "3. Falar com um Atendente Humano 🙋‍♂️", proximaEtapa: 'atendente' }
+                        ]
+                    );
+                    break;
+                
+                case 'escolha_tamanho':
+                    adicionarMensagem(
+                        "Ótima escolha! Para começar, qual será o tamanho da sua pizza?",
+                        'bot',
+                        [
+                            { label: "P (4 fatias - 1 sabor)", proximaEtapa: 'sabor_pizza' },
+                            { label: "M (6 fatias - até 2 sabores)", proximaEtapa: 'sabor_pizza' },
+                            { label: "G (8 fatias - até 2 sabores)", proximaEtapa: 'sabor_pizza' },
+                            { label: "GG (12 fatias - até 3 sabores)", proximaEtapa: 'sabor_pizza' }
+                        ]
+                    );
+                    break;
+
+                case 'sabor_pizza':
+                    adicionarMensagem(
+                        "Perfeito! Agora, escolha o sabor que você deseja (se quiser meio a meio, selecione as opções correspondentes):",
+                        'bot',
+                        [
+                            { label: "Calabresa (Molho, muçarela, calabresa e cebola) - R$ 42,00", proximaEtapa: 'borda_bebidas' },
+                            { label: "Mussarela (Molho, muçarela e rodelas de tomate) - R$ 40,00", proximaEtapa: 'borda_bebidas' },
+                            { label: "Frango com Catupiry (Molho, frango desfiado e catupiry) - R$ 45,00", proximaEtapa: 'borda_bebidas' },
+                            { label: "Portuguesa (Molho, muçarela, presunto, ovos, cebola e ervilha) - R$ 45,00", proximaEtapa: 'borda_bebidas' },
+                            { label: "Romeu e Julieta (Doce) - R$ 44,90", proximaEtapa: 'borda_bebidas' },
+                            { label: "Chocolate com Morango (Doce) - R$ 49,90", proximaEtapa: 'borda_bebidas' }
+                        ]
+                    );
+                    break;
+
+                case 'borda_bebidas':
+                    adicionarMensagem(
+                        "Deseja adicionar borda recheada por apenas R$ 8,00?",
+                        'bot',
+                        [
+                            { label: "Catupiry", proximaEtapa: 'bebidas' },
+                            { label: "Cheddar", proximaEtapa: 'bebidas' },
+                            { label: "Sem borda, por favor", proximaEtapa: 'bebidas' }
+                        ]
+                    );
+                    break;
+
+                case 'bebidas':
+                    adicionarMensagem(
+                        "Para acompanhar, gostaria de uma bebida geladinha?",
+                        'bot',
+                        [
+                            { label: "Coca-Cola Lata - R$ 6,00", proximaEtapa: 'confirmacao' },
+                            { label: "Guaraná Antarctica 2L - R$ 10,00", proximaEtapa: 'confirmacao' },
+                            { label: "Suco de Uva Lata - R$ 6,00", proximaEtapa: 'confirmacao' },
+                            { label: "Não, obrigado(a)", proximaEtapa: 'confirmacao' }
+                        ]
+                    );
+                    break;
+
+                case 'confirmacao':
+                    adicionarMensagem(
+                        "Quase lá! Vamos confirmar o seu pedido:\n\n1x Pizza G (Configurada pelo cardápio/chatbot).\n1x Bebida selecionada.\nTotal: R$ 51,00.\n\nEstá tudo correto?",
+                        'bot',
+                        [
+                            { label: "Sim, avançar para a entrega!", proximaEtapa: 'solicitar_cep' },
+                            { label: "Não, quero refazer o pedido.", proximaEtapa: 'boas_vindas' }
+                        ]
+                    );
+                    break;
+
+                case 'solicitar_cep':
+                    adicionarMensagem(
+                        "Agora, me informe o seu CEP ou o endereço completo com número e ponto de referência, por favor.",
+                        'bot'
+                    );
+                    inputField.disabled = false;
+                    inputField.focus();
+                    break;
+
+                case 'pagamento':
+                    adicionarMensagem(
+                        "Qual será a forma de pagamento?",
+                        'bot',
+                        [
+                            { label: "Pix (enviaremos a chave copia e cola em seguida)", proximaEtapa: 'finalizacao' },
+                            { label: "Cartão (Débito/Crédito na entrega)", proximaEtapa: 'finalizacao' },
+                            { label: "Dinheiro", proximaEtapa: 'dinheiro_troco' }
+                        ]
+                    );
+                    break;
+
+                case 'dinheiro_troco':
+                    adicionarMensagem(
+                        "Precisa de troco? Se sim, para quanto?",
+                        'bot'
+                    );
+                    inputField.disabled = false;
+                    inputField.focus();
+                    break;
+
+                case 'finalizacao':
+                    adicionarMensagem(
+                        "Prontinho! Seu pedido foi enviado para o nosso forno. 🔥\nO tempo estimado de entrega é de 40 a 50 minutos.\nSeu código de pedido é: #1024.",
+                        'bot'
+                    );
+                    break;
+
+                case 'status_pedido':
+                    adicionarMensagem(
+                        "Seu pedido #1024 está a caminho e deve chegar em aproximadamente 20 minutos! 🛵",
+                        'bot',
+                        [{ label: "Voltar ao Menu Inicial", proximaEtapa: 'boas_vindas' }]
+                    );
+                    break;
+
+                case 'atendente':
+                    adicionarMensagem(
+                        "Entendido! Estou transferindo você para um de nossos atendentes humanos. Por favor, aguarde um momento. 🙋‍♂️",
+                        'bot'
+                    );
+                    break;
+            }
+        }
+
+        function enviarMensagemDigitada() {
+            const inputField = document.getElementById('chat-input');
+            const mensagem = inputField.value.trim();
+
+            if (mensagem !== '') {
+                adicionarMensagem(mensagem, 'user');
+                inputField.value = '';
+
+                setTimeout(() => {
+                    if (etapaAtual === 'solicitar_cep') {
+                        carregarEtapa('pagamento');
+                    } else if (etapaAtual === 'dinheiro_troco') {
+                        carregarEtapa('finalizacao');
+                    } else {
+                        adicionarMensagem("Desculpe, não entendi. Escolha uma das opções ou digite os dados solicitados.", "bot");
+                    }
+                }, 1000);
+            }
+        }
+
+        function checarEnter(event) {
+            if (event.key === 'Enter') {
+                enviarMensagemDigitada();
+            }
+        }
+    </script>
+</body>
+</html>
